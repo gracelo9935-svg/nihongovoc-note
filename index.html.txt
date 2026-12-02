@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ことば雲朵筆記｜可愛日文單字與每日打卡</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Zen Maru Gothic, M PLUS Rounded 1c & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Zen Maru Gothic"', '"M PLUS Rounded 1c"', '"Noto Sans TC"', 'sans-serif'],
+            jp: ['"Zen Maru Gothic"', '"M PLUS Rounded 1c"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            alice: '#F0F8FF',
+            cloudWhite: '#FFFFFF',
+            babyBlue: {
+              50: '#F0F9FF',
+              100: '#E0F2FE',
+              200: '#BAE6FD',
+              300: '#7DD3FC',
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+              700: '#0369A1',
+            },
+            mintCute: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              200: '#A7F3D0',
+              500: '#10B981',
+              600: '#059669',
+            },
+            peachCute: {
+              50: '#FFF1F2',
+              100: '#FFE4E6',
+              200: '#FECDD3',
+              400: '#FB7185',
+              500: '#F43F5E',
+              600: '#E11D48',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F0F8FF;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(186, 230, 253, 0.45) 0%, transparent 28%),
+        radial-gradient(circle at 88% 12%, rgba(224, 242, 254, 0.7) 0%, transparent 32%),
+        radial-gradient(circle at 82% 85%, rgba(186, 230, 253, 0.4) 0%, transparent 30%);
+      color: #334155;
+    }
+
+    /* 可愛粉藍柔和陰影 */
+    .cute-shadow {
+      box-shadow: 0 8px 24px -6px rgba(56, 189, 248, 0.16), 0 2px 6px -1px rgba(14, 165, 233, 0.08);
+    }
+    .cute-shadow-sm {
+      box-shadow: 0 4px 14px -3px rgba(56, 189, 248, 0.14);
+    }
+
+    /* 自訂粉藍捲軸 */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E0F2FE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7DD3FC;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38BDF8;
+    }
+
+    /* 淡入與彈跳微動畫 */
+    .fade-in {
+      animation: fadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 蓋章彈跳動畫 */
+    .stamp-pop {
+      animation: stampPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes stampPop {
+      0% { transform: scale(2.2) rotate(-18deg); opacity: 0; }
+      70% { transform: scale(0.92) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(-4deg); opacity: 1; }
+    }
+
+    /* 雲朵漂浮動畫 */
+    .float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* 慶祝彩帶粒子 */
+    .confetti-piece {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 60;
+      animation: confettiFall 1.35s cubic-bezier(0.25, 0.8, 0.5, 1) forwards;
+    }
+    @keyframes confettiFall {
+      0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) rotate(540deg) scale(0.6);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-babyBlue-200 selection:text-babyBlue-700">
+
+  <!-- 頂部可愛雲朵導覽列 -->
+  <header class="bg-white/85 backdrop-blur-md border-b-2 border-babyBlue-100 sticky top-0 z-30 cute-shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 sm:py-3.5 gap-3">
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-babyBlue-300 to-babyBlue-500 text-white flex items-center justify-center font-jp font-black text-lg shadow-sm float-slow relative">
+              <span>雲</span>
+              <span class="absolute -top-1 -right-1 text-[10px] text-amber-300 drop-shadow-xs">✦</span>
+            </div>
+            <div>
+              <h1 class="text-lg font-black tracking-tight text-slate-700 leading-none flex items-center gap-1.5">
+                <span>ことば雲朵筆記</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-babyBlue-100 text-babyBlue-600">🩵 日語手帳</span>
+              </h1>
+              <p class="text-xs text-slate-400 mt-1 font-medium" id="header-stats">載入中...</p>
+            </div>
+          </div>
+          <!-- 備份/還原快捷按鈕 (手機版顯示) -->
+          <div class="flex sm:hidden items-center gap-1.5">
+            <button onclick="exportData()" title="匯出 JSON 備份" class="p-2 text-babyBlue-500 hover:bg-babyBlue-50 rounded-xl transition">
+              <i class="fa-solid fa-cloud-arrow-down"></i>
+            </button>
+            <label title="匯入 JSON 備份" class="p-2 text-babyBlue-500 hover:bg-babyBlue-50 rounded-xl transition cursor-pointer">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- 分頁切換、Google 登入與備份功能 -->
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-2">
+          <nav class="flex bg-babyBlue-50/90 border border-babyBlue-100 p-1 rounded-2xl w-full sm:w-auto" role="tablist">
+            <button id="tab-vocab" onclick="switchTab('vocab')" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-1.5 bg-white text-babyBlue-600 shadow-xs">
+              <i class="fa-solid fa-book-open text-xs"></i>
+              <span>單字小本本</span>
+            </button>
+            <button id="tab-quiz" onclick="switchTab('quiz')" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-1.5 text-slate-500 hover:text-babyBlue-600">
+              <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+              <span>可愛測驗</span>
+            </button>
+            <button id="tab-mistakes" onclick="switchTab('mistakes')" class="flex-1 sm:flex-none px-4 py-2 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-1.5 text-slate-500 hover:text-babyBlue-600 relative">
+              <i class="fa-solid fa-heart-crack text-xs"></i>
+              <span>錯題筆記</span>
+              <span id="mistake-badge" class="hidden ml-0.5 px-1.5 py-0.2 bg-peachCute-400 text-white text-[11px] font-black rounded-full leading-tight">0</span>
+            </button>
+          </nav>
+
+          <!-- 桌面版匯出/匯入 -->
+          <div class="hidden sm:flex items-center gap-1 pl-2 border-l-2 border-babyBlue-100">
+            <button onclick="exportData()" title="匯出 JSON 備份" class="px-2.5 py-2 text-xs font-bold text-babyBlue-600 hover:bg-babyBlue-50 rounded-xl transition flex items-center gap-1 cursor-pointer">
+              <i class="fa-solid fa-cloud-arrow-down"></i>
+              <span>匯出</span>
+            </button>
+            <label title="匯入 JSON 備份" class="px-2.5 py-2 text-xs font-bold text-babyBlue-600 hover:bg-babyBlue-50 rounded-xl transition flex items-center gap-1 cursor-pointer">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>匯入</span>
+              <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Google 帳號登入狀態與同步徽章 -->
+          <div id="auth-widget" class="flex items-center gap-2 pl-0 sm:pl-2 sm:border-l-2 sm:border-babyBlue-100 w-full sm:w-auto justify-end">
+            <span id="cloud-sync-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-black bg-babyBlue-50 text-babyBlue-600 border border-babyBlue-200/80">
+              <i class="fa-solid fa-cloud text-[10px]"></i>
+              <span id="cloud-sync-text">本機模式</span>
+            </span>
+
+            <!-- 未登入：Google 登入按鈕 -->
+            <button id="google-signin-btn" onclick="signInWithGoogle()" class="w-full sm:w-auto px-3.5 py-2 rounded-2xl bg-white hover:bg-babyBlue-50 text-slate-700 border-2 border-babyBlue-200 text-xs font-black shadow-2xs transition flex items-center justify-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.21z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+              </svg>
+              <span>Google 登入同步</span>
+            </button>
+
+            <!-- 已登入：頭像、名稱與登出按鈕 -->
+            <div id="google-user-profile" class="hidden items-center gap-2 bg-babyBlue-50/90 border border-babyBlue-200 px-2.5 py-1.5 rounded-2xl">
+              <img id="user-avatar-img" src="" alt="頭像" referrerpolicy="no-referrer" onerror="this.src='https://placehold.co/32x32/BAE6FD/0369A1?text=雲'" class="w-6 h-6 rounded-full object-cover border border-babyBlue-300 shrink-0" />
+              <div class="leading-tight max-w-[120px] truncate">
+                <div id="user-display-name" class="text-xs font-black text-slate-700 truncate">學習者</div>
+                <div id="user-email-text" class="text-[10px] text-slate-400 truncate"></div>
+              </div>
+              <button onclick="signOutGoogle()" title="登出 Google 帳號" class="ml-1 px-2 py-1 rounded-xl bg-white hover:bg-peachCute-50 text-slate-500 hover:text-peachCute-600 text-[11px] font-bold transition cursor-pointer">
+                登出
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 全域 Toast 提示訊息 -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 主內容區塊 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-6">
+
+    <!-- ==================== 每日打卡印章橫幅 (全站頂部常駐) ==================== -->
+    <section aria-label="每日學習打卡" class="bg-gradient-to-r from-white via-babyBlue-50/70 to-white rounded-3xl border-2 border-babyBlue-200/80 cute-shadow p-4 sm:p-5 relative overflow-hidden">
+      <!-- 背景可愛雲朵與星星裝飾 SVG -->
+      <svg class="absolute -right-4 -top-4 w-28 h-28 text-babyBlue-100/70 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+        <path d="M25,65 Q10,65 10,50 Q10,36 24,35 Q28,18 46,18 Q63,18 68,33 Q85,33 88,48 Q90,65 73,65 Z" />
+      </svg>
+
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- 左側：打卡狀態與鼓勵語 -->
+        <div class="flex items-center gap-3.5">
+          <div id="checkin-mascot-badge" class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-babyBlue-100 border-2 border-babyBlue-200 flex flex-col items-center justify-center shrink-0 text-babyBlue-600">
+            <span class="text-xl leading-none">☁️</span>
+            <span class="text-[10px] font-black mt-0.5 tracking-wider">DAILY</span>
+          </div>
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-base font-black text-slate-700">每日學習打卡站</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-100/80 text-amber-700 border border-amber-200/80">
+                🔥 連續 <span id="checkin-streak-count">0</span> 天
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-babyBlue-100 text-babyBlue-700">
+                ✨ 累計 <span id="checkin-total-count">0</span> 天
+              </span>
+            </div>
+            <p id="checkin-encouragement" class="text-xs sm:text-sm text-slate-500 font-medium">
+              今天還沒蓋上努力印章喔！點擊右側按鈕領取今日雲朵章 🩵
+            </p>
+          </div>
+        </div>
+
+        <!-- 中間：本週 Mon–Sun 迷你印章列 -->
+        <div class="flex items-center justify-between sm:justify-start gap-1.5 sm:gap-2 bg-white/90 px-3 py-2 rounded-2xl border border-babyBlue-100">
+          <div id="weekly-stamps-row" class="flex items-center gap-1.5 sm:gap-2">
+            <!-- 由 JS 動態產生週一至週日印章 -->
+          </div>
+          <button onclick="openCalendarModal()" title="查看完整月曆打卡紀錄" class="ml-1 px-2.5 py-1.5 rounded-xl bg-babyBlue-50 hover:bg-babyBlue-100 text-babyBlue-600 text-xs font-bold transition flex items-center gap-1 shrink-0 cursor-pointer">
+            <i class="fa-regular fa-calendar-days"></i>
+            <span class="hidden sm:inline">月曆</span>
+          </button>
+        </div>
+
+        <!-- 右側：今日打卡按鈕 / 已打卡印章 -->
+        <div class="flex items-center justify-end">
+          <button id="daily-checkin-btn" onclick="handleDailyCheckIn(event)" class="w-full lg:w-auto px-5 py-3 rounded-2xl bg-gradient-to-r from-babyBlue-400 to-babyBlue-500 hover:from-babyBlue-500 hover:to-babyBlue-600 text-white font-black text-sm shadow-sm transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-stamp"></i>
+            <span>今日打卡蓋章！</span>
+          </button>
+
+          <div id="daily-checked-stamp" class="hidden w-full lg:w-auto px-4 py-2 rounded-2xl bg-mintCute-50 border-2 border-dashed border-mintCute-500/60 text-mintCute-600 font-black text-xs flex items-center justify-center gap-2 select-none">
+            <span class="w-6 h-6 rounded-full bg-mintCute-500 text-white flex items-center justify-center text-xs">✓</span>
+            <div>
+              <div class="leading-tight">今日已達成！</div>
+              <div class="text-[10px] font-bold opacity-80" id="checked-today-date">2026-12-01</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1. 單字小本本分頁 ==================== -->
+    <section id="view-vocab" class="fade-in space-y-6">
+      
+      <!-- 新增 / 編輯單字表單卡片 -->
+      <div class="bg-white rounded-3xl border-2 border-babyBlue-100 cute-shadow p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 id="form-title" class="text-base font-black text-slate-700 flex items-center gap-2">
+            <span class="w-7 h-7 rounded-xl bg-babyBlue-100 text-babyBlue-500 flex items-center justify-center text-xs">
+              <i class="fa-solid fa-sparkles"></i>
+            </span>
+            <span>新增日文單字</span>
+          </h2>
+          <button id="cancel-edit-btn" onclick="resetForm()" class="hidden text-xs font-bold text-slate-500 hover:text-babyBlue-600 px-3 py-1.5 rounded-xl bg-babyBlue-50 hover:bg-babyBlue-100 transition cursor-pointer">
+            取消編輯
+          </button>
+        </div>
+
+        <form id="vocab-form" onsubmit="handleSaveVocab(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
+          <input type="hidden" id="edit-id" value="" />
+
+          <!-- 日文漢字 -->
+          <div class="lg:col-span-3">
+            <label for="input-kanji" class="block text-xs font-bold text-slate-600 mb-1.5">
+              日文漢字 <span class="text-slate-400 font-normal">(無漢字可留空)</span>
+            </label>
+            <input type="text" id="input-kanji" placeholder="例：食べる、雰囲気" class="w-full px-3.5 py-2.5 bg-babyBlue-50/50 border-2 border-babyBlue-100 rounded-2xl text-sm font-jp focus:bg-white focus:outline-none focus:border-babyBlue-400 transition" />
+          </div>
+
+          <!-- 平假名 / 片假名 -->
+          <div class="lg:col-span-3">
+            <label for="input-kana" class="block text-xs font-bold text-slate-600 mb-1.5">
+              平假名 / 片假名 <span class="text-peachCute-500">*</span>
+            </label>
+            <input type="text" id="input-kana" required placeholder="例：たべる、ふんいき" class="w-full px-3.5 py-2.5 bg-babyBlue-50/50 border-2 border-babyBlue-100 rounded-2xl text-sm font-jp focus:bg-white focus:outline-none focus:border-babyBlue-400 transition" />
+          </div>
+
+          <!-- 中文解釋 -->
+          <div class="lg:col-span-3">
+            <label for="input-meaning" class="block text-xs font-bold text-slate-600 mb-1.5">
+              中文解釋 <span class="text-peachCute-500">*</span>
+            </label>
+            <input type="text" id="input-meaning" required placeholder="例：吃、氣氛/氛圍" class="w-full px-3.5 py-2.5 bg-babyBlue-50/50 border-2 border-babyBlue-100 rounded-2xl text-sm focus:bg-white focus:outline-none focus:border-babyBlue-400 transition" />
+          </div>
+
+          <!-- 詞性選擇 -->
+          <div class="lg:col-span-3">
+            <label for="input-pos" class="block text-xs font-bold text-slate-600 mb-1.5">
+              詞性分類 <span class="text-peachCute-500">*</span>
+            </label>
+            <select id="input-pos" required class="w-full px-3.5 py-2.5 bg-babyBlue-50/50 border-2 border-babyBlue-100 rounded-2xl text-sm font-medium text-slate-700 focus:bg-white focus:outline-none focus:border-babyBlue-400 transition">
+              <option value="名詞">名詞</option>
+              <option value="動詞">動詞</option>
+              <option value="い形容詞">い形容詞</option>
+              <option value="な形容詞">な形容詞</option>
+              <option value="副詞">副詞</option>
+              <option value="連體詞">連體詞</option>
+              <option value="接續詞">接續詞</option>
+              <option value="感嘆詞">感嘆詞</option>
+              <option value="慣用語">慣用語</option>
+              <option value="片假名外來語">片假名外來語</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+
+          <!-- 送出按鈕列 -->
+          <div class="sm:col-span-2 lg:col-span-12 flex justify-end pt-1">
+            <button type="submit" id="submit-btn" class="w-full sm:w-auto px-6 py-2.5 bg-gradient-to-r from-babyBlue-400 to-babyBlue-500 hover:from-babyBlue-500 hover:to-babyBlue-600 text-white text-sm font-black rounded-2xl shadow-xs transition transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-plus"></i>
+              <span id="submit-btn-text">放進單字小本本</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 搜尋與詞性篩選膠囊列 -->
+      <div class="space-y-3">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-babyBlue-400 text-sm"></i>
+          <input type="text" id="search-input" oninput="renderVocabList()" placeholder="搜尋漢字、平片假名或中文解釋..." class="w-full pl-11 pr-4 py-3 bg-white border-2 border-babyBlue-100 rounded-2xl text-sm focus:outline-none focus:border-babyBlue-400 cute-shadow-sm transition" />
+        </div>
+
+        <!-- 可愛詞性篩選膠囊 (Chips) -->
+        <div id="pos-filter-chips" class="flex items-center gap-1.5 overflow-x-auto pb-1">
+          <!-- 由 JS 動態產生詞性膠囊 -->
+        </div>
+      </div>
+
+      <!-- 單字列表網格 -->
+      <div id="vocab-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 由 JS 動態渲染 -->
+      </div>
+    </section>
+
+    <!-- ==================== 2. 可愛隨堂測驗分頁 ==================== -->
+    <section id="view-quiz" class="hidden fade-in">
+      
+      <!-- 測驗設定面板 -->
+      <div id="quiz-setup-panel" class="max-w-2xl mx-auto bg-white rounded-3xl border-2 border-babyBlue-100 cute-shadow p-6 sm:p-8 space-y-6">
+        <div class="text-center space-y-1.5">
+          <div class="w-14 h-14 rounded-3xl bg-babyBlue-100 text-babyBlue-500 flex items-center justify-center mx-auto text-2xl mb-2 float-slow">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <h2 class="text-xl font-black text-slate-700">可愛隨堂小測驗</h2>
+          <p class="text-xs sm:text-sm text-slate-400 font-medium">自由選擇想練習的題型，答錯的單字會自動收進錯題筆記本喔 🩵</p>
+        </div>
+
+        <!-- 1. 測驗類型選擇 -->
+        <div class="space-y-2.5">
+          <label class="block text-sm font-black text-slate-700">1. 選擇測驗模式</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="quiz-mode" value="kana" checked class="peer sr-only" />
+              <div class="p-4 rounded-2xl border-2 border-babyBlue-100 peer-checked:border-babyBlue-400 peer-checked:bg-babyBlue-50/70 hover:bg-babyBlue-50/40 transition text-center h-full flex flex-col justify-center">
+                <div class="text-lg mb-1">🔤</div>
+                <div class="font-black text-sm text-slate-700 mb-0.5">測驗讀音</div>
+                <div class="text-xs text-slate-400">看漢字 ➔ 選平/片假名</div>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="quiz-mode" value="meaning" class="peer sr-only" />
+              <div class="p-4 rounded-2xl border-2 border-babyBlue-100 peer-checked:border-babyBlue-400 peer-checked:bg-babyBlue-50/70 hover:bg-babyBlue-50/40 transition text-center h-full flex flex-col justify-center">
+                <div class="text-lg mb-1">💡</div>
+                <div class="font-black text-sm text-slate-700 mb-0.5">測驗詞義</div>
+                <div class="text-xs text-slate-400">看單字 ➔ 選中文意思</div>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="quiz-mode" value="mixed" class="peer sr-only" />
+              <div class="p-4 rounded-2xl border-2 border-babyBlue-100 peer-checked:border-babyBlue-400 peer-checked:bg-babyBlue-50/70 hover:bg-babyBlue-50/40 transition text-center h-full flex flex-col justify-center">
+                <div class="text-lg mb-1">🎲</div>
+                <div class="font-black text-sm text-slate-700 mb-0.5">混合隨機</div>
+                <div class="text-xs text-slate-400">隨機切換讀音或意思</div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 2. 題庫範圍 -->
+        <div class="space-y-2.5">
+          <label class="block text-sm font-black text-slate-700">2. 選擇題庫範圍</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="quiz-scope" value="all" checked class="peer sr-only" />
+              <div class="p-4 rounded-2xl border-2 border-babyBlue-100 peer-checked:border-babyBlue-400 peer-checked:bg-babyBlue-50/70 hover:bg-babyBlue-50/40 transition flex items-center justify-between">
+                <div>
+                  <div class="font-black text-sm text-slate-700">全部單字小本本</div>
+                  <div class="text-xs text-slate-400">優先抽取含漢字的單字</div>
+                </div>
+                <span id="scope-all-count" class="text-xs font-black px-3 py-1 rounded-full bg-babyBlue-100 text-babyBlue-700">0 題</span>
+              </div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="quiz-scope" value="mistakes" class="peer sr-only" />
+              <div class="p-4 rounded-2xl border-2 border-babyBlue-100 peer-checked:border-peachCute-400 peer-checked:bg-peachCute-50/60 hover:bg-peachCute-50/30 transition flex items-center justify-between">
+                <div>
+                  <div class="font-black text-sm text-slate-700">僅測驗錯題本</div>
+                  <div class="text-xs text-slate-400">針對不熟單字重點複習</div>
+                </div>
+                <span id="scope-mistake-count" class="text-xs font-black px-3 py-1 rounded-full bg-peachCute-100 text-peachCute-600">0 題</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 3. 題數選擇 -->
+        <div class="space-y-2.5">
+          <label class="block text-sm font-black text-slate-700">3. 測驗題數</label>
+          <div class="grid grid-cols-3 gap-3">
+            <label class="cursor-pointer">
+              <input type="radio" name="quiz-count" value="5" checked class="peer sr-only" />
+              <div class="py-2.5 rounded-2xl border-2 border-babyBlue-100 peer-checked:border-babyBlue-400 peer-checked:bg-babyBlue-50/70 text-center text-sm font-black text-slate-700 hover:bg-babyBlue-50/40 transition">5 題</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="quiz-count" value="10" class="peer sr-only" />
+              <div class="py-2.5 rounded-2xl border-2 border-babyBlue-100 peer-checked:border-babyBlue-400 peer-checked:bg-babyBlue-50/70 text-center text-sm font-black text-slate-700 hover:bg-babyBlue-50/40 transition">10 題</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="quiz-count" value="ALL" class="peer sr-only" />
+              <div class="py-2.5 rounded-2xl border-2 border-babyBlue-100 peer-checked:border-babyBlue-400 peer-checked:bg-babyBlue-50/70 text-center text-sm font-black text-slate-700 hover:bg-babyBlue-50/40 transition">全部題目</div>
+            </label>
+          </div>
+        </div>
+
+        <button onclick="startQuiz()" class="w-full py-3.5 bg-gradient-to-r from-babyBlue-400 to-babyBlue-500 hover:from-babyBlue-500 hover:to-babyBlue-600 text-white font-black rounded-2xl shadow-sm transition transform active:scale-95 flex items-center justify-center gap-2 text-base cursor-pointer">
+          <i class="fa-solid fa-play"></i>
+          <span>開始可愛測驗！</span>
+        </button>
+      </div>
+
+      <!-- 測驗進行中面板 -->
+      <div id="quiz-active-panel" class="hidden max-w-2xl mx-auto space-y-5">
+        <!-- 進度與得分列 -->
+        <div class="bg-white rounded-3xl border-2 border-babyBlue-100 p-4 cute-shadow-sm">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
+            <span id="quiz-progress-text" class="text-babyBlue-600">第 1 / 5 題</span>
+            <span class="flex items-center gap-3">
+              <span class="text-mintCute-600"><i class="fa-solid fa-circle-check mr-1"></i>答對：<span id="quiz-score-correct">0</span></span>
+              <span class="text-peachCute-500"><i class="fa-solid fa-circle-xmark mr-1"></i>答錯：<span id="quiz-score-wrong">0</span></span>
+            </span>
+          </div>
+          <div class="w-full h-2.5 bg-babyBlue-50 rounded-full overflow-hidden p-0.5 border border-babyBlue-100">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-babyBlue-300 to-babyBlue-500 rounded-full transition-all duration-300" style="width: 20%"></div>
+          </div>
+        </div>
+
+        <!-- 題目卡片 -->
+        <div class="bg-white rounded-3xl border-2 border-babyBlue-100 p-6 sm:p-8 cute-shadow text-center space-y-4">
+          <div class="flex items-center justify-center gap-2 flex-wrap">
+            <span id="quiz-type-badge" class="px-3.5 py-1 rounded-full text-xs font-black bg-babyBlue-100 text-babyBlue-700">
+              請選出正確的讀音（平/片假名）
+            </span>
+            <span id="quiz-no-kanji-hint" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-600 border border-amber-200">
+              無漢字詞彙・自動改測詞義 ☁️
+            </span>
+          </div>
+
+          <div class="py-4">
+            <div id="quiz-question-word" class="text-4xl sm:text-5xl font-black font-jp text-slate-700 tracking-wide">
+              雰囲気
+            </div>
+            <p id="quiz-question-sub" class="text-xs text-slate-400 mt-2 font-medium">點選下方最符合的雲朵卡片 ✨</p>
+          </div>
+
+          <!-- 四選一選項按鈕 -->
+          <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left pt-2">
+            <!-- 動態產生 4 個選項 -->
+          </div>
+
+          <!-- 即時回饋區 -->
+          <div id="quiz-feedback-box" class="hidden mt-5 p-4 rounded-2xl text-left border-2 transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div id="feedback-status" class="font-black text-base flex items-center gap-1.5"></div>
+                <div id="feedback-detail" class="text-sm text-slate-600 font-medium"></div>
+                <div id="feedback-mistake-note" class="hidden text-xs text-peachCute-600 font-bold pt-1">
+                  <i class="fa-solid fa-bookmark mr-1"></i>已自動收進「錯題筆記本」囉！
+                </div>
+              </div>
+              <button id="quiz-next-btn" onclick="nextQuestion()" class="shrink-0 px-5 py-2.5 bg-babyBlue-500 hover:bg-babyBlue-600 text-white text-sm font-black rounded-2xl shadow-xs transition cursor-pointer">
+                下一題 <i class="fa-solid fa-arrow-right ml-1"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button onclick="abortQuiz()" class="text-xs font-bold text-slate-400 hover:text-babyBlue-600 underline cursor-pointer">
+            結束本次測驗並返回設定
+          </button>
+        </div>
+      </div>
+
+      <!-- 測驗結算面板 -->
+      <div id="quiz-result-panel" class="hidden max-w-2xl mx-auto bg-white rounded-3xl border-2 border-babyBlue-100 cute-shadow p-6 sm:p-8 text-center space-y-6">
+        <div class="w-16 h-16 rounded-3xl bg-babyBlue-100 text-babyBlue-500 flex items-center justify-center mx-auto text-3xl float-slow">
+          🎉
+        </div>
+        <div>
+          <h2 class="text-2xl font-black text-slate-700">測驗完成啦！太棒了 🩵</h2>
+          <p class="text-sm text-slate-400 mt-1 font-medium">每一次練習都在讓日文變得更厲害喔～</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+          <div class="p-3.5 rounded-2xl bg-babyBlue-50/80 border border-babyBlue-100">
+            <div class="text-xs font-bold text-babyBlue-600">正確率</div>
+            <div id="result-accuracy" class="text-2xl font-black text-babyBlue-600 mt-0.5">100%</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-mintCute-50 border border-mintCute-100">
+            <div class="text-xs font-bold text-mintCute-600">答對題數</div>
+            <div id="result-correct" class="text-2xl font-black text-mintCute-600 mt-0.5">5</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-peachCute-50 border border-peachCute-100">
+            <div class="text-xs font-bold text-peachCute-500">答錯題數</div>
+            <div id="result-wrong" class="text-2xl font-black text-peachCute-500 mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- 若今日尚未打卡，顯示快捷打卡鼓勵卡 -->
+        <div id="result-checkin-prompt" class="hidden max-w-md mx-auto p-4 rounded-2xl bg-gradient-to-r from-babyBlue-50 to-sky-100/70 border-2 border-babyBlue-200 flex items-center justify-between gap-3 text-left">
+          <div>
+            <div class="text-xs font-black text-babyBlue-700">✨ 還沒領取今天的學習印章嗎？</div>
+            <div class="text-xs text-slate-500 mt-0.5">剛剛完成了測驗，順便蓋上今日打卡章吧！</div>
+          </div>
+          <button onclick="handleDailyCheckIn(event)" class="shrink-0 px-4 py-2 rounded-xl bg-babyBlue-500 hover:bg-babyBlue-600 text-white text-xs font-black shadow-xs transition cursor-pointer">
+            立即打卡 🩵
+          </button>
+        </div>
+
+        <!-- 本次錯題列表摘要 -->
+        <div id="result-wrong-summary" class="hidden text-left bg-peachCute-50/60 border-2 border-peachCute-100 rounded-2xl p-4 space-y-2">
+          <div class="text-xs font-black text-peachCute-600 flex items-center gap-1.5">
+            <i class="fa-solid fa-heart-crack"></i>
+            <span>本次答錯單字（已自動同步至錯題筆記）：</span>
+          </div>
+          <ul id="result-wrong-list" class="text-sm text-slate-700 space-y-1.5 pl-1"></ul>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+          <button onclick="resetQuizToSetup()" class="px-5 py-2.5 rounded-2xl border-2 border-babyBlue-100 hover:bg-babyBlue-50 text-slate-600 text-sm font-bold transition cursor-pointer">
+            再測驗一次
+          </button>
+          <button onclick="switchTab('mistakes')" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-babyBlue-400 to-babyBlue-500 hover:from-babyBlue-500 hover:to-babyBlue-600 text-white text-sm font-black transition cursor-pointer">
+            前往整理錯題筆記
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 錯題筆記本分頁 ==================== -->
+    <section id="view-mistakes" class="hidden fade-in space-y-6">
+      
+      <!-- 錯題本頂部功能列 -->
+      <div class="bg-white rounded-3xl border-2 border-babyBlue-100 cute-shadow p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-black text-slate-700 flex items-center gap-2">
+            <span class="w-8 h-8 rounded-xl bg-peachCute-100 text-peachCute-500 flex items-center justify-center text-sm">
+              <i class="fa-solid fa-book-bookmark"></i>
+            </span>
+            <span>測驗錯題筆記本</span>
+          </h2>
+          <p class="text-xs text-slate-400 mt-1 font-medium">把容易搞混的假名與漢字記下來，寫上專屬記憶口訣吧 ✨</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select id="mistake-sort" onchange="renderMistakeList()" class="px-3.5 py-2 bg-babyBlue-50 border-2 border-babyBlue-100 rounded-2xl text-xs font-bold text-slate-600 focus:outline-none">
+            <option value="count_desc">依錯誤次數（多 ➔ 少）</option>
+            <option value="recent_desc">依最近答錯時間</option>
+          </select>
+          <button id="review-mistakes-btn" onclick="startMistakeReviewQuiz()" class="px-4 py-2 bg-gradient-to-r from-peachCute-400 to-peachCute-500 hover:from-peachCute-500 hover:to-peachCute-600 text-white text-xs font-black rounded-2xl shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>一鍵複習錯題</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 錯題卡片列表 -->
+      <div id="mistake-list-container" class="space-y-4">
+        <!-- 由 JS 動態渲染 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 每日打卡完整月曆彈窗 ==================== -->
+  <div id="calendar-modal" class="hidden fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 cute-shadow border-2 border-babyBlue-100 space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-babyBlue-100 text-babyBlue-500 flex items-center justify-center">
+            <i class="fa-regular fa-calendar-check"></i>
+          </span>
+          <div>
+            <h3 id="calendar-month-title" class="text-base font-black text-slate-700">2026年 12月 打卡印章牆</h3>
+            <p class="text-[11px] text-slate-400 font-medium">每一顆小雲朵都是努力累積的足跡 🩵</p>
+          </div>
+        </div>
+        <button onclick="closeCalendarModal()" class="w-8 h-8 rounded-xl bg-babyBlue-50 hover:bg-babyBlue-100 text-slate-500 flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- 月份切換列 -->
+      <div class="flex items-center justify-between bg-babyBlue-50/70 px-3 py-2 rounded-2xl">
+        <button onclick="changeCalendarMonth(-1)" class="px-2.5 py-1 rounded-xl hover:bg-white text-babyBlue-600 text-xs font-bold transition cursor-pointer">
+          <i class="fa-solid fa-chevron-left mr-1"></i>上個月
+        </button>
+        <span id="calendar-month-stats" class="text-xs font-black text-babyBlue-700">本月已打卡 0 天</span>
+        <button onclick="changeCalendarMonth(1)" class="px-2.5 py-1 rounded-xl hover:bg-white text-babyBlue-600 text-xs font-bold transition cursor-pointer">
+          下個月<i class="fa-solid fa-chevron-right ml-1"></i>
+        </button>
+      </div>
+
+      <!-- 星期標題 -->
+      <div class="grid grid-cols-7 text-center text-[11px] font-black text-slate-400">
+        <div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div class="text-babyBlue-500">六</div><div class="text-peachCute-400">日</div>
+      </div>
+
+      <!-- 日期格子 -->
+      <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5">
+        <!-- 由 JS 動態產生 -->
+      </div>
+
+      <div class="pt-1 flex justify-end">
+        <button onclick="closeCalendarModal()" class="px-5 py-2 rounded-2xl bg-babyBlue-500 hover:bg-babyBlue-600 text-white text-xs font-black transition cursor-pointer">
+          關閉月曆
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 自訂確認對話框 (取代 window.confirm) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 cute-shadow border-2 border-babyBlue-100 space-y-4 fade-in">
+      <h3 id="confirm-title" class="text-base font-black text-slate-700">確認操作</h3>
+      <p id="confirm-message" class="text-sm text-slate-500 font-medium">確定要執行此操作嗎？</p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-2xl text-xs font-bold text-slate-500 hover:bg-babyBlue-50 transition cursor-pointer">取消</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-2xl text-xs font-black bg-peachCute-500 hover:bg-peachCute-600 text-white transition cursor-pointer">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 資料結構與初始設定 ====================
+    const STORAGE_KEY_VOCAB = 'jp_vocab_app_words_v1';
+    const STORAGE_KEY_MISTAKES = 'jp_vocab_app_mistakes_v1';
+    const STORAGE_KEY_CHECKINS = 'jp_vocab_app_checkins_v1';
+
+    // 詞性清單與粉彩標籤配色
+    const POS_LIST = [
+      '名詞', '動詞', 'い形容詞', 'な形容詞', '副詞',
+      '連體詞', '接續詞', '感嘆詞', '慣用語', '片假名外來語', '其他'
+    ];
+
+    const POS_BADGE_STYLES = {
+      '名詞': 'bg-babyBlue-100 text-babyBlue-700',
+      '動詞': 'bg-sky-100 text-sky-700',
+      'い形容詞': 'bg-indigo-100 text-indigo-700',
+      'な形容詞': 'bg-purple-100 text-purple-700',
+      '副詞': 'bg-teal-100 text-teal-700',
+      '連體詞': 'bg-cyan-100 text-cyan-700',
+      '接續詞': 'bg-amber-100 text-amber-700',
+      '感嘆詞': 'bg-pink-100 text-pink-700',
+      '慣用語': 'bg-emerald-100 text-emerald-700',
+      '片假名外來語': 'bg-violet-100 text-violet-700',
+      '其他': 'bg-slate-100 text-slate-600'
+    };
+
+    // 內建 10 個初級到中級實用日文範例單字
+    const DEFAULT_VOCAB_LIST = [
+      { id: 'v1', kanji: '雰囲気', kana: 'ふんいき', meaning: '氣氛、氛圍', pos: '名詞', createdAt: Date.now() - 10000 },
+      { id: 'v2', kanji: '食べる', kana: 'たべる', meaning: '吃', pos: '動詞', createdAt: Date.now() - 9000 },
+      { id: 'v3', kanji: '走る', kana: 'はしる', meaning: '跑、奔跑', pos: '動詞', createdAt: Date.now() - 8000 },
+      { id: 'v4', kanji: '勉強する', kana: 'べんきょうする', meaning: '學習、讀書', pos: '動詞', createdAt: Date.now() - 7000 },
+      { id: 'v5', kanji: '難しい', kana: 'むずかしい', meaning: '困難的、難的', pos: 'い形容詞', createdAt: Date.now() - 6000 },
+      { id: 'v6', kanji: '静か', kana: 'しずか', meaning: '安靜的', pos: 'な形容詞', createdAt: Date.now() - 5000 },
+      { id: 'v7', kanji: '一生懸命', kana: 'いっしょうけんめい', meaning: '拼命地、努力地', pos: '副詞', createdAt: Date.now() - 4000 },
+      { id: 'v8', kanji: '約束', kana: 'やくそく', meaning: '約定、承諾', pos: '名詞', createdAt: Date.now() - 3000 },
+      { id: 'v9', kanji: '', kana: 'カフェ', meaning: '咖啡廳', pos: '片假名外來語', createdAt: Date.now() - 2000 },
+      { id: 'v10', kanji: '大切', kana: 'たいせつ', meaning: '重要的、珍貴的', pos: 'な形容詞', createdAt: Date.now() - 1000 }
+    ];
+
+    // 內建干擾選項庫（當單字庫少於 4 個時自動補足選項）
+    const FALLBACK_DISTRACTORS = [
+      { kana: 'あたらしい', meaning: '新的' },
+      { kana: 'おおきい', meaning: '大的' },
+      { kana: 'いく', meaning: '去、前往' },
+      { kana: 'みる', meaning: '看、觀看' },
+      { kana: 'ともだち', meaning: '朋友' },
+      { kana: 'せんせい', meaning: '老師' },
+      { kana: 'じかん', meaning: '時間' },
+      { kana: 'きょう', meaning: '今天' },
+      { kana: 'きれい', meaning: '漂亮、乾淨' },
+      { kana: 'げんき', meaning: '有精神、健康' }
+    ];
+
+    // 應用程式狀態
+    let vocabList = [];
+    // mistakes 結構: { [vocabId]: { vocabId, wrongCount, lastWrongAt, note } }
+    let mistakesMap = {};
+    // checkInDates 結構: ['2026-11-30', '2026-12-01', ...]
+    let checkInDates = [];
+    // 當前詞性篩選膠囊狀態
+    let currentPosFilter = 'ALL';
+    // 月曆檢視年月
+    let calendarViewYear = new Date().getFullYear();
+    let calendarViewMonth = new Date().getMonth(); // 0-11
+
+    // 測驗狀態
+    let quizState = {
+      questions: [],
+      currentIndex: 0,
+      correctCount: 0,
+      wrongCount: 0,
+      wrongItemsThisRun: [],
+      answered: false
+    };
+
+    // ==================== 初始化與資料持久化 ====================
+    function initApp() {
+      loadData();
+      renderPosFilterChips();
+      updateGlobalStats();
+      renderCheckInBanner();
+      renderVocabList();
+      renderMistakeList();
+    }
+
+    function loadData() {
+      try {
+        const savedVocab = localStorage.getItem(STORAGE_KEY_VOCAB);
+        if (savedVocab) {
+          vocabList = JSON.parse(savedVocab);
+        } else {
+          vocabList = [...DEFAULT_VOCAB_LIST];
+          saveVocabData();
+        }
+
+        const savedMistakes = localStorage.getItem(STORAGE_KEY_MISTAKES);
+        if (savedMistakes) {
+          mistakesMap = JSON.parse(savedMistakes);
+        }
+
+        const savedCheckIns = localStorage.getItem(STORAGE_KEY_CHECKINS);
+        if (savedCheckIns) {
+          checkInDates = JSON.parse(savedCheckIns);
+        }
+      } catch (err) {
+        console.error('讀取資料失敗:', err);
+        vocabList = [...DEFAULT_VOCAB_LIST];
+        mistakesMap = {};
+        checkInDates = [];
+      }
+    }
+
+    function saveVocabData() {
+      localStorage.setItem(STORAGE_KEY_VOCAB, JSON.stringify(vocabList));
+      updateGlobalStats();
+    }
+
+    function saveMistakesData() {
+      localStorage.setItem(STORAGE_KEY_MISTAKES, JSON.stringify(mistakesMap));
+      updateGlobalStats();
+    }
+
+    function saveCheckInsData() {
+      localStorage.setItem(STORAGE_KEY_CHECKINS, JSON.stringify(checkInDates));
+      renderCheckInBanner();
+    }
+
+    function updateGlobalStats() {
+      const totalWords = vocabList.length;
+      const kanjiWords = vocabList.filter(w => w.kanji && w.kanji.trim() !== '').length;
+      const mistakeCount = Object.keys(mistakesMap).filter(id => vocabList.some(v => v.id === id)).length;
+
+      document.getElementById('header-stats').textContent = `收錄 ${totalWords} 個單字（含漢字 ${kanjiWords} 個）・錯題本 ${mistakeCount} 題`;
+      
+      const scopeAllEl = document.getElementById('scope-all-count');
+      const scopeMistakeEl = document.getElementById('scope-mistake-count');
+      if (scopeAllEl) scopeAllEl.textContent = `${totalWords} 題`;
+      if (scopeMistakeEl) scopeMistakeEl.textContent = `${mistakeCount} 題`;
+
+      const badge = document.getElementById('mistake-badge');
+      if (mistakeCount > 0) {
+        badge.textContent = mistakeCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // ==================== 每日打卡機制 ====================
+    function getTodayDateString() {
+      const now = new Date();
+      return formatYMD(now);
+    }
+
+    function formatYMD(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function isCheckedToday() {
+      return checkInDates.includes(getTodayDateString());
+    }
+
+    function calculateStreak() {
+      if (checkInDates.length === 0) return 0;
+      const uniqueSorted = Array.from(new Set(checkInDates)).sort().reverse();
+      const todayStr = getTodayDateString();
+      
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      const yesterdayStr = formatYMD(yesterday);
+
+      // 若今天和昨天都沒有打卡，連續天數歸 0
+      if (uniqueSorted[0] !== todayStr && uniqueSorted[0] !== yesterdayStr) {
+        return 0;
+      }
+
+      let streak = 1;
+      let currentCursor = new Date(uniqueSorted[0] + 'T00:00:00');
+
+      for (let i = 1; i < uniqueSorted.length; i++) {
+        currentCursor.setDate(currentCursor.getDate() - 1);
+        const expectedPrev = formatYMD(currentCursor);
+        if (uniqueSorted[i] === expectedPrev) {
+          streak++;
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function handleDailyCheckIn(event) {
+      const todayStr = getTodayDateString();
+      if (checkInDates.includes(todayStr)) {
+        showToast('今天已經打過卡囉！明天也要繼續加油 🩵', 'info');
+        return;
+      }
+
+      checkInDates.push(todayStr);
+      saveCheckInsData();
+
+      // 觸發可愛彩帶粒子動畫
+      const originX = event && event.clientX ? event.clientX : window.innerWidth / 2;
+      const originY = event && event.clientY ? event.clientY : 160;
+      triggerSparkleConfetti(originX, originY);
+
+      // 若測驗結算面板有打卡提示，同步隱藏
+      const resultPrompt = document.getElementById('result-checkin-prompt');
+      if (resultPrompt) resultPrompt.classList.add('hidden');
+
+      showToast('打卡成功！獲得今日努力雲朵章 ☁️✨', 'success');
+    }
+
+    function renderCheckInBanner() {
+      const checkedToday = isCheckedToday();
+      const streak = calculateStreak();
+      const total = Array.from(new Set(checkInDates)).length;
+
+      document.getElementById('checkin-streak-count').textContent = streak;
+      document.getElementById('checkin-total-count').textContent = total;
+
+      const btn = document.getElementById('daily-checkin-btn');
+      const stamp = document.getElementById('daily-checked-stamp');
+      const encouragement = document.getElementById('checkin-encouragement');
+      const mascotBadge = document.getElementById('checkin-mascot-badge');
+
+      if (checkedToday) {
+        btn.classList.add('hidden');
+        stamp.classList.remove('hidden');
+        stamp.classList.add('stamp-pop');
+        document.getElementById('checked-today-date').textContent = getTodayDateString();
+        encouragement.textContent = streak >= 3
+          ? `太厲害了！已經連續學習 ${streak} 天囉，今天也超棒的 🩵`
+          : '今天也超棒的！繼續保持這份可愛的學習節奏～ 🩵';
+        mascotBadge.innerHTML = `<span class="text-xl leading-none">🌟</span><span class="text-[10px] font-black mt-0.5 text-mintCute-600">DONE</span>`;
+      } else {
+        btn.classList.remove('hidden');
+        stamp.classList.add('hidden');
+        encouragement.textContent = streak > 0
+          ? `目前連續 ${streak} 天！今天也來蓋章延續紀錄吧 ☁️`
+          : '今天還沒蓋上努力印章喔！點擊右側按鈕領取今日雲朵章 🩵';
+        mascotBadge.innerHTML = `<span class="text-xl leading-none">☁️</span><span class="text-[10px] font-black mt-0.5">DAILY</span>`;
+      }
+
+      renderWeeklyStamps();
+    }
+
+    function renderWeeklyStamps() {
+      const container = document.getElementById('weekly-stamps-row');
+      const today = new Date();
+      const todayStr = getTodayDateString();
+      // 計算本週一 (週日 getDay() 為 0，調整為 7)
+      const dayOfWeek = today.getDay() === 0 ? 7 : today.getDay();
+      const monday = new Date(today);
+      monday.setDate(today.getDate() - (dayOfWeek - 1));
+
+      const dayNames = ['一', '二', '三', '四', '五', '六', '日'];
+      let html = '';
+
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + i);
+        const dateStr = formatYMD(d);
+        const isDone = checkInDates.includes(dateStr);
+        const isToday = dateStr === todayStr;
+
+        if (isDone) {
+          html += `
+            <div title="${dateStr} 已打卡" class="w-8 h-10 sm:w-9 sm:h-11 rounded-xl bg-gradient-to-b from-babyBlue-300 to-babyBlue-500 text-white flex flex-col items-center justify-center shadow-2xs ${isToday ? 'ring-2 ring-amber-300' : ''}">
+              <span class="text-[10px] font-bold opacity-90 leading-none">${dayNames[i]}</span>
+              <span class="text-xs mt-1">☁️</span>
+            </div>
+          `;
+        } else {
+          html += `
+            <div title="${dateStr} 尚未打卡" class="w-8 h-10 sm:w-9 sm:h-11 rounded-xl ${isToday ? 'bg-babyBlue-50 border-2 border-dashed border-babyBlue-400 text-babyBlue-600' : 'bg-slate-50 border border-slate-200/80 text-slate-400'} flex flex-col items-center justify-center">
+              <span class="text-[10px] font-bold leading-none">${dayNames[i]}</span>
+              <span class="text-[10px] mt-1 opacity-50">•</span>
+            </div>
+          `;
+        }
+      }
+
+      container.innerHTML = html;
+    }
+
+    // 月曆檢視彈窗
+    function openCalendarModal() {
+      const now = new Date();
+      calendarViewYear = now.getFullYear();
+      calendarViewMonth = now.getMonth();
+      renderCalendarModal();
+      document.getElementById('calendar-modal').classList.remove('hidden');
+    }
+
+    function closeCalendarModal() {
+      document.getElementById('calendar-modal').classList.add('hidden');
+    }
+
+    function changeCalendarMonth(delta) {
+      calendarViewMonth += delta;
+      if (calendarViewMonth < 0) {
+        calendarViewMonth = 11;
+        calendarViewYear--;
+      } else if (calendarViewMonth > 11) {
+        calendarViewMonth = 0;
+        calendarViewYear++;
+      }
+      renderCalendarModal();
+    }
+
+    function renderCalendarModal() {
+      const titleEl = document.getElementById('calendar-month-title');
+      const statsEl = document.getElementById('calendar-month-stats');
+      const gridEl = document.getElementById('calendar-days-grid');
+
+      titleEl.textContent = `${calendarViewYear}年 ${calendarViewMonth + 1}月 打卡印章牆`;
+
+      const firstDay = new Date(calendarViewYear, calendarViewMonth, 1);
+      const lastDay = new Date(calendarViewYear, calendarViewMonth + 1, 0);
+      const totalDaysInMonth = lastDay.getDate();
+
+      // 週一為第一欄 (0..6)
+      const startOffset = firstDay.getDay() === 0 ? 6 : firstDay.getDay() - 1;
+      const todayStr = getTodayDateString();
+
+      let checkedThisMonthCount = 0;
+      let cellsHtml = '';
+
+      for (let empty = 0; empty < startOffset; empty++) {
+        cellsHtml += `<div class="h-11 rounded-xl"></div>`;
+      }
+
+      for (let day = 1; day <= totalDaysInMonth; day++) {
+        const d = new Date(calendarViewYear, calendarViewMonth, day);
+        const dateStr = formatYMD(d);
+        const isDone = checkInDates.includes(dateStr);
+        const isToday = dateStr === todayStr;
+
+        if (isDone) checkedThisMonthCount++;
+
+        if (isDone) {
+          cellsHtml += `
+            <div class="h-11 rounded-xl bg-gradient-to-br from-babyBlue-300 to-babyBlue-500 text-white flex flex-col items-center justify-center shadow-2xs ${isToday ? 'ring-2 ring-amber-300' : ''}">
+              <span class="text-[10px] font-bold leading-none">${day}</span>
+              <span class="text-xs leading-none mt-0.5">🩵</span>
+            </div>
+          `;
+        } else {
+          cellsHtml += `
+            <div class="h-11 rounded-xl ${isToday ? 'bg-babyBlue-50 border-2 border-dashed border-babyBlue-400 text-babyBlue-600 font-black' : 'bg-slate-50/80 text-slate-400 font-medium'} flex flex-col items-center justify-center text-xs">
+              <span>${day}</span>
+            </div>
+          `;
+        }
+      }
+
+      statsEl.textContent = `本月已打卡 ${checkedThisMonthCount} 天`;
+      gridEl.innerHTML = cellsHtml;
+    }
+
+    // 可愛彩帶粒子特效
+    function triggerSparkleConfetti(originX, originY) {
+      const colors = ['#38BDF8', '#7DD3FC', '#BAE6FD', '#FDE047', '#FB7185', '#34D399'];
+      for (let i = 0; i < 26; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${originX}px`;
+        piece.style.top = `${originY}px`;
+        piece.style.backgroundColor = colors[i % colors.length];
+
+        const angle = (Math.PI * 2 * i) / 26 + (Math.random() - 0.5) * 0.4;
+        const velocity = 60 + Math.random() * 110;
+        const tx = Math.cos(angle) * velocity;
+        const ty = Math.sin(angle) * velocity - 40;
+
+        piece.style.setProperty('--tx', `${tx}px`);
+        piece.style.setProperty('--ty', `${ty}px`);
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 1400);
+      }
+    }
+
+    // ==================== 分頁導覽切換 ====================
+    function switchTab(tabName) {
+      const tabs = ['vocab', 'quiz', 'mistakes'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        const view = document.getElementById(`view-${t}`);
+        if (t === tabName) {
+          btn.classList.add('bg-white', 'text-babyBlue-600', 'shadow-xs');
+          btn.classList.remove('text-slate-500', 'hover:text-babyBlue-600');
+          view.classList.remove('hidden');
+        } else {
+          btn.classList.remove('bg-white', 'text-babyBlue-600', 'shadow-xs');
+          btn.classList.add('text-slate-500', 'hover:text-babyBlue-600');
+          view.classList.add('hidden');
+        }
+      });
+
+      if (tabName === 'vocab') renderVocabList();
+      if (tabName === 'quiz') {
+        updateGlobalStats();
+        if (document.getElementById('quiz-active-panel').classList.contains('hidden')) {
+          resetQuizToSetup();
+        }
+      }
+      if (tabName === 'mistakes') renderMistakeList();
+    }
+
+    // ==================== 1. 單字小本本管理功能 ====================
+    function renderPosFilterChips() {
+      const container = document.getElementById('pos-filter-chips');
+      const allChips = ['ALL', ...POS_LIST];
+      container.innerHTML = allChips.map(pos => {
+        const label = pos === 'ALL' ? '全部詞性' : pos;
+        const isActive = currentPosFilter === pos;
+        return `
+          <button onclick="setPosFilter('${pos}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+            isActive
+              ? 'bg-babyBlue-500 text-white shadow-xs'
+              : 'bg-white text-slate-500 border border-babyBlue-100 hover:bg-babyBlue-50 hover:text-babyBlue-600'
+          }">
+            ${escapeHtml(label)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setPosFilter(pos) {
+      currentPosFilter = pos;
+      renderPosFilterChips();
+      renderVocabList();
+    }
+
+    function handleSaveVocab(event) {
+      event.preventDefault();
+      const editId = document.getElementById('edit-id').value.trim();
+      const kanji = document.getElementById('input-kanji').value.trim();
+      const kana = document.getElementById('input-kana').value.trim();
+      const meaning = document.getElementById('input-meaning').value.trim();
+      const pos = document.getElementById('input-pos').value;
+
+      if (!kana || !meaning) {
+        showToast('請填寫平/片假名與中文解釋喔！', 'error');
+        return;
+      }
+
+      if (editId) {
+        const idx = vocabList.findIndex(v => v.id === editId);
+        if (idx !== -1) {
+          vocabList[idx] = { ...vocabList[idx], kanji, kana, meaning, pos };
+          saveVocabData();
+          showToast('單字卡片已更新完成 ✨', 'success');
+        }
+      } else {
+        const newWord = {
+          id: 'v_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+          kanji,
+          kana,
+          meaning,
+          pos,
+          createdAt: Date.now()
+        };
+        vocabList.unshift(newWord);
+        saveVocabData();
+        showToast('已成功放進單字小本本！🩵', 'success');
+      }
+
+      resetForm();
+      renderVocabList();
+    }
+
+    function editVocab(id) {
+      const word = vocabList.find(v => v.id === id);
+      if (!word) return;
+
+      document.getElementById('edit-id').value = word.id;
+      document.getElementById('input-kanji').value = word.kanji || '';
+      document.getElementById('input-kana').value = word.kana;
+      document.getElementById('input-meaning').value = word.meaning;
+      document.getElementById('input-pos').value = POS_LIST.includes(word.pos) ? word.pos : '其他';
+
+      document.getElementById('form-title').innerHTML = `
+        <span class="w-7 h-7 rounded-xl bg-amber-100 text-amber-500 flex items-center justify-center text-xs">
+          <i class="fa-solid fa-pen"></i>
+        </span>
+        <span>編輯單字卡片</span>
+      `;
+      document.getElementById('submit-btn-text').textContent = '儲存修改';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetForm() {
+      document.getElementById('vocab-form').reset();
+      document.getElementById('edit-id').value = '';
+      document.getElementById('form-title').innerHTML = `
+        <span class="w-7 h-7 rounded-xl bg-babyBlue-100 text-babyBlue-500 flex items-center justify-center text-xs">
+          <i class="fa-solid fa-sparkles"></i>
+        </span>
+        <span>新增日文單字</span>
+      `;
+      document.getElementById('submit-btn-text').textContent = '放進單字小本本';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+
+    function deleteVocab(id) {
+      openConfirmModal(
+        '刪除單字卡片',
+        '確定要從單字小本本中刪除此單字嗎？（若在錯題本中也會一併移除喔）',
+        () => {
+          vocabList = vocabList.filter(v => v.id !== id);
+          if (mistakesMap[id]) {
+            delete mistakesMap[id];
+            saveMistakesData();
+          }
+          saveVocabData();
+          renderVocabList();
+          showToast('單字已刪除', 'info');
+        }
+      );
+    }
+
+    function renderVocabList() {
+      const container = document.getElementById('vocab-list-container');
+      const keyword = document.getElementById('search-input').value.trim().toLowerCase();
+
+      const filtered = vocabList.filter(word => {
+        const matchPos = currentPosFilter === 'ALL' || word.pos === currentPosFilter;
+        const matchKeyword = !keyword ||
+          (word.kanji && word.kanji.toLowerCase().includes(keyword)) ||
+          word.kana.toLowerCase().includes(keyword) ||
+          word.meaning.toLowerCase().includes(keyword);
+        return matchPos && matchKeyword;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl border-2 border-dashed border-babyBlue-200 p-10 text-center space-y-2">
+            <div class="text-babyBlue-300 text-3xl">☁️</div>
+            <p class="text-sm font-black text-slate-600">找不到符合條件的單字卡片</p>
+            <p class="text-xs text-slate-400">試著切換其他詞性膠囊，或從上方新增日文單字吧～</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(word => {
+        const isMistake = Boolean(mistakesMap[word.id]);
+        const displayMain = word.kanji ? escapeHtml(word.kanji) : escapeHtml(word.kana);
+        const displaySub = word.kanji ? escapeHtml(word.kana) : '<span class="text-slate-400 text-xs">（無漢字詞彙）</span>';
+        const badgeStyle = POS_BADGE_STYLES[word.pos] || 'bg-babyBlue-100 text-babyBlue-700';
+
+        return `
+          <div class="bg-white rounded-3xl border-2 border-babyBlue-100/90 p-5 cute-shadow-sm hover:border-babyBlue-300 transition flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${badgeStyle}">
+                    ${escapeHtml(word.pos)}
+                  </span>
+                  ${isMistake ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-peachCute-100 text-peachCute-600"><i class="fa-solid fa-bookmark mr-1 text-[10px]"></i>錯題本</span>` : ''}
+                </div>
+                <div class="mt-2.5">
+                  <div class="text-xl font-black font-jp text-slate-700">${displayMain}</div>
+                  <div class="text-sm font-jp text-babyBlue-500 font-bold mt-0.5">${displaySub}</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="editVocab('${word.id}')" title="編輯單字" class="w-8 h-8 rounded-xl text-slate-400 hover:text-babyBlue-600 hover:bg-babyBlue-50 transition flex items-center justify-center cursor-pointer">
+                  <i class="fa-solid fa-pen text-xs"></i>
+                </button>
+                <button onclick="deleteVocab('${word.id}')" title="刪除單字" class="w-8 h-8 rounded-xl text-slate-400 hover:text-peachCute-500 hover:bg-peachCute-50 transition flex items-center justify-center cursor-pointer">
+                  <i class="fa-solid fa-trash-can text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-2.5 border-t border-babyBlue-50 text-sm text-slate-600 font-bold flex items-center gap-1.5">
+              <span class="text-babyBlue-300 text-xs">✦</span>
+              <span>${escapeHtml(word.meaning)}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 2. 可愛隨堂測驗功能 ====================
+    function startMistakeReviewQuiz() {
+      switchTab('quiz');
+      const mistakeRadio = document.querySelector('input[name="quiz-scope"][value="mistakes"]');
+      if (mistakeRadio) mistakeRadio.checked = true;
+      const mixedRadio = document.querySelector('input[name="quiz-mode"][value="mixed"]');
+      if (mixedRadio) mixedRadio.checked = true;
+      const allCountRadio = document.querySelector('input[name="quiz-count"][value="ALL"]');
+      if (allCountRadio) allCountRadio.checked = true;
+      startQuiz();
+    }
+
+    function startQuiz() {
+      const mode = document.querySelector('input[name="quiz-mode"]:checked').value;
+      const scope = document.querySelector('input[name="quiz-scope"]:checked').value;
+      const countVal = document.querySelector('input[name="quiz-count"]:checked').value;
+
+      let pool = [];
+      if (scope === 'mistakes') {
+        const mistakeIds = Object.keys(mistakesMap);
+        pool = vocabList.filter(v => mistakeIds.includes(v.id));
+        if (pool.length === 0) {
+          showToast('目前錯題本是空的喔！先挑戰全部單字吧 🩵', 'info');
+          return;
+        }
+      } else {
+        pool = [...vocabList];
+        if (pool.length === 0) {
+          showToast('單字小本本還是空的，先新增幾個單字吧！', 'error');
+          return;
+        }
+      }
+
+      const withKanji = shuffleArray(pool.filter(w => w.kanji && w.kanji.trim() !== ''));
+      const withoutKanji = shuffleArray(pool.filter(w => !w.kanji || w.kanji.trim() === ''));
+      let orderedPool = [...withKanji, ...withoutKanji];
+
+      if (countVal !== 'ALL') {
+        const limit = parseInt(countVal, 10);
+        orderedPool = orderedPool.slice(0, limit);
+      }
+
+      const questions = orderedPool.map(word => {
+        const hasKanji = Boolean(word.kanji && word.kanji.trim() !== '');
+        let qType = mode;
+        if (mode === 'mixed') {
+          qType = Math.random() < 0.5 ? 'kana' : 'meaning';
+        }
+        let convertedNoKanji = false;
+        if (!hasKanji && qType === 'kana') {
+          qType = 'meaning';
+          convertedNoKanji = true;
+        }
+
+        const options = generateOptions(word, qType);
+        return {
+          word,
+          hasKanji,
+          qType,
+          convertedNoKanji,
+          options
+        };
+      });
+
+      quizState = {
+        questions,
+        currentIndex: 0,
+        correctCount: 0,
+        wrongCount: 0,
+        wrongItemsThisRun: [],
+        answered: false
+      };
+
+      document.getElementById('quiz-setup-panel').classList.add('hidden');
+      document.getElementById('quiz-result-panel').classList.add('hidden');
+      document.getElementById('quiz-active-panel').classList.remove('hidden');
+
+      renderCurrentQuestion();
+    }
+
+    function generateOptions(targetWord, qType) {
+      const correctText = qType === 'kana' ? targetWord.kana : targetWord.meaning;
+      const distractorsSet = new Set();
+
+      const otherWords = shuffleArray(vocabList.filter(w => w.id !== targetWord.id));
+      for (const w of otherWords) {
+        const candidate = qType === 'kana' ? w.kana : w.meaning;
+        if (candidate && candidate !== correctText) {
+          distractorsSet.add(candidate);
+        }
+        if (distractorsSet.size >= 3) break;
+      }
+
+      if (distractorsSet.size < 3) {
+        const fallbacks = shuffleArray([...FALLBACK_DISTRACTORS]);
+        for (const fb of fallbacks) {
+          const candidate = qType === 'kana' ? fb.kana : fb.meaning;
+          if (candidate !== correctText) {
+            distractorsSet.add(candidate);
+          }
+          if (distractorsSet.size >= 3) break;
+        }
+      }
+
+      const options = [
+        { text: correctText, isCorrect: true },
+        ...Array.from(distractorsSet).slice(0, 3).map(text => ({ text, isCorrect: false }))
+      ];
+
+      return shuffleArray(options);
+    }
+
+    function renderCurrentQuestion() {
+      const total = quizState.questions.length;
+      const idx = quizState.currentIndex;
+      const q = quizState.questions[idx];
+      quizState.answered = false;
+
+      document.getElementById('quiz-progress-text').textContent = `第 ${idx + 1} / ${total} 題`;
+      document.getElementById('quiz-score-correct').textContent = quizState.correctCount;
+      document.getElementById('quiz-score-wrong').textContent = quizState.wrongCount;
+      const percent = ((idx + 1) / total) * 100;
+      document.getElementById('quiz-progress-bar').style.width = `${percent}%`;
+
+      const typeBadge = document.getElementById('quiz-type-badge');
+      if (q.qType === 'kana') {
+        typeBadge.textContent = '🔤 請選出正確的讀音（平/片假名）';
+        typeBadge.className = 'px-3.5 py-1 rounded-full text-xs font-black bg-babyBlue-100 text-babyBlue-700';
+      } else {
+        typeBadge.textContent = '💡 請選出正確的中文解釋';
+        typeBadge.className = 'px-3.5 py-1 rounded-full text-xs font-black bg-mintCute-100 text-mintCute-600';
+      }
+
+      const noKanjiHint = document.getElementById('quiz-no-kanji-hint');
+      if (q.convertedNoKanji || !q.hasKanji) {
+        noKanjiHint.classList.remove('hidden');
+      } else {
+        noKanjiHint.classList.add('hidden');
+      }
+
+      document.getElementById('quiz-question-word').textContent = q.hasKanji ? q.word.kanji : q.word.kana;
+      document.getElementById('quiz-question-sub').textContent = '點選下方最符合的雲朵卡片 ✨';
+
+      const feedbackBox = document.getElementById('quiz-feedback-box');
+      feedbackBox.classList.add('hidden');
+
+      const optionsGrid = document.getElementById('quiz-options-grid');
+      const labels = ['A', 'B', 'C', 'D'];
+      optionsGrid.innerHTML = q.options.map((opt, i) => `
+        <button onclick="handleSelectOption(${i})" id="opt-btn-${i}" class="p-4 rounded-2xl border-2 border-babyBlue-100 hover:border-babyBlue-400 hover:bg-babyBlue-50/50 transition flex items-center gap-3 text-left group cursor-pointer">
+          <span class="w-8 h-8 rounded-xl bg-babyBlue-50 group-hover:bg-babyBlue-500 group-hover:text-white text-babyBlue-600 font-black text-xs flex items-center justify-center shrink-0 transition">
+            ${labels[i]}
+          </span>
+          <span class="text-base font-bold ${q.qType === 'kana' ? 'font-jp' : ''} text-slate-700">
+            ${escapeHtml(opt.text)}
+          </span>
+        </button>
+      `).join('');
+    }
+
+    function handleSelectOption(selectedIndex) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+
+      const q = quizState.questions[quizState.currentIndex];
+      const chosen = q.options[selectedIndex];
+      const isCorrect = chosen.isCorrect;
+
+      q.options.forEach((opt, i) => {
+        const btn = document.getElementById(`opt-btn-${i}`);
+        btn.disabled = true;
+        btn.classList.remove('hover:border-babyBlue-400', 'hover:bg-babyBlue-50/50', 'cursor-pointer');
+
+        if (opt.isCorrect) {
+          btn.classList.remove('border-babyBlue-100');
+          btn.classList.add('border-mintCute-500', 'bg-mintCute-50', 'text-mintCute-700');
+          btn.querySelector('span:first-child').className = 'w-8 h-8 rounded-xl bg-mintCute-500 text-white font-black text-xs flex items-center justify-center shrink-0';
+        } else if (i === selectedIndex && !isCorrect) {
+          btn.classList.remove('border-babyBlue-100');
+          btn.classList.add('border-peachCute-400', 'bg-peachCute-50', 'text-peachCute-700');
+          btn.querySelector('span:first-child').className = 'w-8 h-8 rounded-xl bg-peachCute-400 text-white font-black text-xs flex items-center justify-center shrink-0';
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+
+      const feedbackBox = document.getElementById('quiz-feedback-box');
+      const feedbackStatus = document.getElementById('feedback-status');
+      const feedbackDetail = document.getElementById('feedback-detail');
+      const feedbackMistakeNote = document.getElementById('feedback-mistake-note');
+
+      const fullWordDisplay = q.word.kanji
+        ? `<strong>${escapeHtml(q.word.kanji)}</strong>（${escapeHtml(q.word.kana)}）`
+        : `<strong>${escapeHtml(q.word.kana)}</strong>`;
+
+      feedbackDetail.innerHTML = `${fullWordDisplay} — ${escapeHtml(q.word.meaning)} <span class="inline-block ml-1.5 px-2.5 py-0.5 text-xs font-bold rounded-full bg-white border border-babyBlue-100 text-babyBlue-600">${escapeHtml(q.word.pos)}</span>`;
+
+      if (isCorrect) {
+        quizState.correctCount++;
+        document.getElementById('quiz-score-correct').textContent = quizState.correctCount;
+        feedbackBox.className = 'mt-5 p-4 rounded-2xl text-left border-2 border-mintCute-200 bg-mintCute-50/80 transition-all';
+        feedbackStatus.className = 'font-black text-base text-mintCute-600 flex items-center gap-1.5';
+        feedbackStatus.innerHTML = `<span>✨ 答對了！好棒～</span>`;
+        feedbackMistakeNote.classList.add('hidden');
+      } else {
+        quizState.wrongCount++;
+        document.getElementById('quiz-score-wrong').textContent = quizState.wrongCount;
+        feedbackBox.className = 'mt-5 p-4 rounded-2xl text-left border-2 border-peachCute-200 bg-peachCute-50/80 transition-all';
+        feedbackStatus.className = 'font-black text-base text-peachCute-600 flex items-center gap-1.5';
+        feedbackStatus.innerHTML = `<span>💦 哎呀答錯了，沒關係再記一次！</span>`;
+        feedbackMistakeNote.classList.remove('hidden');
+
+        recordMistake(q.word.id);
+        if (!quizState.wrongItemsThisRun.some(w => w.id === q.word.id)) {
+          quizState.wrongItemsThisRun.push(q.word);
+        }
+      }
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      if (quizState.currentIndex + 1 >= quizState.questions.length) {
+        nextBtn.innerHTML = `查看結算 <i class="fa-solid fa-flag-checkered ml-1"></i>`;
+      } else {
+        nextBtn.innerHTML = `下一題 <i class="fa-solid fa-arrow-right ml-1"></i>`;
+      }
+
+      feedbackBox.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (quizState.currentIndex + 1 < quizState.questions.length) {
+        quizState.currentIndex++;
+        renderCurrentQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById('quiz-active-panel').classList.add('hidden');
+      document.getElementById('quiz-result-panel').classList.remove('hidden');
+
+      const total = quizState.questions.length;
+      const accuracy = Math.round((quizState.correctCount / total) * 100);
+
+      document.getElementById('result-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('result-correct').textContent = quizState.correctCount;
+      document.getElementById('result-wrong').textContent = quizState.wrongCount;
+
+      // 觸發慶祝粒子
+      triggerSparkleConfetti(window.innerWidth / 2, window.innerHeight / 3);
+
+      // 若今天還沒打卡，顯示快捷打卡提醒
+      const checkinPrompt = document.getElementById('result-checkin-prompt');
+      if (!isCheckedToday()) {
+        checkinPrompt.classList.remove('hidden');
+      } else {
+        checkinPrompt.classList.add('hidden');
+      }
+
+      const wrongSummary = document.getElementById('result-wrong-summary');
+      const wrongList = document.getElementById('result-wrong-list');
+
+      if (quizState.wrongItemsThisRun.length > 0) {
+        wrongSummary.classList.remove('hidden');
+        wrongList.innerHTML = quizState.wrongItemsThisRun.map(w => `
+          <li class="flex items-center justify-between border-b border-peachCute-100 pb-1.5 last:border-none">
+            <span class="font-jp font-black">${w.kanji ? escapeHtml(w.kanji) + `（${escapeHtml(w.kana)}）` : escapeHtml(w.kana)}</span>
+            <span class="text-slate-500 text-xs font-bold">${escapeHtml(w.meaning)}</span>
+          </li>
+        `).join('');
+      } else {
+        wrongSummary.classList.add('hidden');
+      }
+    }
+
+    function abortQuiz() {
+      openConfirmModal(
+        '結束測驗',
+        '確定要中斷目前的測驗並返回設定畫面嗎？',
+        () => resetQuizToSetup()
+      );
+    }
+
+    function resetQuizToSetup() {
+      updateGlobalStats();
+      document.getElementById('quiz-active-panel').classList.add('hidden');
+      document.getElementById('quiz-result-panel').classList.add('hidden');
+      document.getElementById('quiz-setup-panel').classList.remove('hidden');
+    }
+
+    // ==================== 3. 錯題筆記本功能 ====================
+    function recordMistake(vocabId) {
+      if (mistakesMap[vocabId]) {
+        mistakesMap[vocabId].wrongCount += 1;
+        mistakesMap[vocabId].lastWrongAt = Date.now();
+      } else {
+        mistakesMap[vocabId] = {
+          vocabId,
+          wrongCount: 1,
+          lastWrongAt: Date.now(),
+          note: ''
+        };
+      }
+      saveMistakesData();
+    }
+
+    function saveMistakeNote(vocabId) {
+      const textarea = document.getElementById(`mistake-note-${vocabId}`);
+      if (!textarea || !mistakesMap[vocabId]) return;
+      mistakesMap[vocabId].note = textarea.value.trim();
+      saveMistakesData();
+      showToast('記憶小筆記已儲存好囉！🩵', 'success');
+    }
+
+    function markMistakeMastered(vocabId) {
+      openConfirmModal(
+        '標記為已學會',
+        '確定已經完全記住這個單字，要將它移出錯題筆記本嗎？（單字仍會保留在單字小本本裡喔）',
+        () => {
+          delete mistakesMap[vocabId];
+          saveMistakesData();
+          renderMistakeList();
+          showToast('太棒了！已將該單字移出錯題本 ✨', 'success');
+        }
+      );
+    }
+
+    function renderMistakeList() {
+      const container = document.getElementById('mistake-list-container');
+      const sortMode = document.getElementById('mistake-sort').value;
+      const reviewBtn = document.getElementById('review-mistakes-btn');
+
+      let items = Object.values(mistakesMap)
+        .map(m => {
+          const word = vocabList.find(v => v.id === m.vocabId);
+          return word ? { ...m, word } : null;
+        })
+        .filter(Boolean);
+
+      if (items.length === 0) {
+        reviewBtn.disabled = true;
+        reviewBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl border-2 border-dashed border-babyBlue-200 p-12 text-center space-y-3">
+            <div class="w-14 h-14 rounded-3xl bg-mintCute-50 text-mintCute-500 flex items-center justify-center mx-auto text-2xl">
+              🌟
+            </div>
+            <h3 class="text-base font-black text-slate-700">太厲害了！目前沒有任何錯題喔</h3>
+            <p class="text-xs text-slate-400 max-w-sm mx-auto font-medium">在「可愛測驗」中答錯的單字會自動收進這裡，方便你寫下記憶口訣反覆複習 🩵</p>
+            <div class="pt-2">
+              <button onclick="switchTab('quiz')" class="px-5 py-2.5 bg-gradient-to-r from-babyBlue-400 to-babyBlue-500 hover:from-babyBlue-500 hover:to-babyBlue-600 text-white text-xs font-black rounded-2xl transition cursor-pointer">
+                前往進行可愛測驗
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      reviewBtn.disabled = false;
+      reviewBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+
+      if (sortMode === 'count_desc') {
+        items.sort((a, b) => b.wrongCount - a.wrongCount || b.lastWrongAt - a.lastWrongAt);
+      } else {
+        items.sort((a, b) => b.lastWrongAt - a.lastWrongAt);
+      }
+
+      container.innerHTML = items.map(item => {
+        const w = item.word;
+        const dateStr = formatDate(item.lastWrongAt);
+        const badgeStyle = POS_BADGE_STYLES[w.pos] || 'bg-babyBlue-100 text-babyBlue-700';
+        return `
+          <div class="bg-white rounded-3xl border-2 border-babyBlue-100 p-5 sm:p-6 cute-shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-babyBlue-50 pb-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-3 py-0.5 rounded-full text-xs font-black bg-peachCute-100 text-peachCute-600">
+                    累計答錯 ${item.wrongCount} 次
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeStyle}">
+                    ${escapeHtml(w.pos)}
+                  </span>
+                  <span class="text-xs text-slate-400 font-medium">
+                    最近答錯：${dateStr}
+                  </span>
+                </div>
+                <div class="pt-2 flex items-baseline gap-3 flex-wrap">
+                  <span class="text-2xl font-black font-jp text-slate-700">
+                    ${w.kanji ? escapeHtml(w.kanji) : escapeHtml(w.kana)}
+                  </span>
+                  ${w.kanji ? `<span class="text-base font-jp font-bold text-babyBlue-500">${escapeHtml(w.kana)}</span>` : ''}
+                  <span class="text-base text-slate-600 font-bold">— ${escapeHtml(w.meaning)}</span>
+                </div>
+              </div>
+
+              <button onclick="markMistakeMastered('${w.id}')" class="self-start shrink-0 px-3.5 py-2 rounded-2xl bg-mintCute-50 hover:bg-mintCute-100 text-mintCute-600 text-xs font-black transition flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-check"></i>
+                <span>已學會移除</span>
+              </button>
+            </div>
+
+            <!-- 個人錯題筆記 / 記憶口訣 -->
+            <div class="space-y-2">
+              <label for="mistake-note-${w.id}" class="block text-xs font-black text-babyBlue-600 flex items-center gap-1.5">
+                <i class="fa-solid fa-pen-nib"></i>
+                <span>記憶口訣 / 易混淆小筆記</span>
+              </label>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <textarea id="mistake-note-${w.id}" rows="2" placeholder="寫下容易搞混的假名、漢字長相或可愛諧音口訣..." class="flex-1 px-4 py-2.5 bg-babyBlue-50/50 border-2 border-babyBlue-100 rounded-2xl text-sm text-slate-700 focus:bg-white focus:outline-none focus:border-babyBlue-400 transition">${escapeHtml(item.note || '')}</textarea>
+                <button onclick="saveMistakeNote('${w.id}')" class="sm:self-end px-5 py-2.5 bg-babyBlue-500 hover:bg-babyBlue-600 text-white text-xs font-black rounded-2xl transition shrink-0 cursor-pointer">
+                  儲存筆記
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== 匯出與匯入 JSON 備份 ====================
+    function exportData() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        version: 2,
+        vocabList,
+        mistakesMap,
+        checkInDates
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateTag = getTodayDateString();
+      a.href = url;
+      a.download = `kotoba_cloud_backup_${dateTag}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已匯出單字、錯題與打卡紀錄備份！🩵', 'success');
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data.vocabList)) {
+            throw new Error('格式不正確');
+          }
+          openConfirmModal(
+            '匯入備份資料',
+            `即將匯入 ${data.vocabList.length} 個單字與錯題/打卡紀錄，這將會覆蓋目前的資料，確定要繼續嗎？`,
+            () => {
+              vocabList = data.vocabList;
+              mistakesMap = data.mistakesMap || {};
+              if (Array.isArray(data.checkInDates)) {
+                checkInDates = data.checkInDates;
+              }
+              saveVocabData();
+              saveMistakesData();
+              saveCheckInsData();
+              renderVocabList();
+              renderMistakeList();
+              showToast('備份資料匯入成功啦！✨', 'success');
+            }
+          );
+        } catch (err) {
+          showToast('匯入失敗：無效的 JSON 備份檔案', 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // ==================== 工具函式 ====================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatDate(timestamp) {
+      const d = new Date(timestamp);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      let colors = 'bg-babyBlue-600 text-white';
+      let icon = 'fa-cloud';
+      if (type === 'success') {
+        colors = 'bg-babyBlue-500 text-white';
+        icon = 'fa-sparkles';
+      } else if (type === 'error') {
+        colors = 'bg-peachCute-500 text-white';
+        icon = 'fa-circle-exclamation';
+      }
+
+      toast.className = `${colors} px-4 py-3 rounded-2xl shadow-lg text-xs font-black flex items-center gap-2 fade-in pointer-events-auto`;
+      toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    let confirmCallback = null;
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      if (typeof confirmCallback === 'function') {
+        confirmCallback();
+      }
+      closeConfirmModal();
+    });
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+
+  <!-- ==================== Firebase Google 登入與雲端跨裝置同步 ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      signInWithCustomToken,
+      signInAnonymously,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'kotoba-cloud-note';
+    let auth = null;
+    let db = null;
+    let googleProvider = null;
+    let currentGoogleUser = null;
+    let unsubscribeCloudDoc = null;
+    let isApplyingCloudSnapshot = false;
+    let cloudSyncTimer = null;
+
+    function setSyncStatus(status, customLabel) {
+      const badge = document.getElementById('cloud-sync-badge');
+      const textEl = document.getElementById('cloud-sync-text');
+      if (!badge || !textEl) return;
+
+      badge.classList.remove('hidden');
+      if (status === 'syncing') {
+        badge.className = 'hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-black bg-amber-50 text-amber-700 border border-amber-200';
+        textEl.textContent = customLabel || '雲端同步中...';
+      } else if (status === 'synced') {
+        badge.className = 'hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-black bg-mintCute-50 text-mintCute-600 border border-mintCute-200';
+        textEl.textContent = customLabel || '已同步雲端';
+      } else if (status === 'error') {
+        badge.className = 'hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-black bg-peachCute-50 text-peachCute-600 border border-peachCute-200';
+        textEl.textContent = customLabel || '同步失敗';
+      } else {
+        badge.className = 'hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-black bg-babyBlue-50 text-babyBlue-600 border border-babyBlue-200/80';
+        textEl.textContent = customLabel || '本機模式';
+      }
+    }
+
+    function updateAuthUI(user) {
+      const signInBtn = document.getElementById('google-signin-btn');
+      const profileBox = document.getElementById('google-user-profile');
+      const avatarImg = document.getElementById('user-avatar-img');
+      const nameEl = document.getElementById('user-display-name');
+      const emailEl = document.getElementById('user-email-text');
+
+      if (user && !user.isAnonymous) {
+        signInBtn.classList.add('hidden');
+        profileBox.classList.remove('hidden');
+        profileBox.classList.add('flex');
+        avatarImg.src = user.photoURL || 'https://placehold.co/32x32/BAE6FD/0369A1?text=雲';
+        nameEl.textContent = user.displayName || '日語學習者';
+        emailEl.textContent = user.email || '';
+        setSyncStatus('synced', '已同步雲端');
+      } else {
+        signInBtn.classList.remove('hidden');
+        profileBox.classList.add('hidden');
+        profileBox.classList.remove('flex');
+        setSyncStatus('local', '本機模式');
+      }
+    }
+
+    function getUserStudyDocRef(uid) {
+      return doc(db, 'artifacts', appId, 'users', uid, 'studyData', 'profile');
+    }
+
+    // 智慧合併本機與雲端資料（依 id 與時間戳保留最新）
+    function mergeStudyData(localWords, localMistakes, localCheckIns, cloudData) {
+      const cloudWords = Array.isArray(cloudData?.vocabList) ? cloudData.vocabList : [];
+      const cloudMistakes = cloudData?.mistakesMap && typeof cloudData.mistakesMap === 'object' ? cloudData.mistakesMap : {};
+      const cloudCheckIns = Array.isArray(cloudData?.checkInDates) ? cloudData.checkInDates : [];
+
+      const wordMap = new Map();
+      cloudWords.forEach(w => {
+        if (w && w.id) wordMap.set(w.id, w);
+      });
+      localWords.forEach(w => {
+        if (!w || !w.id) return;
+        const existing = wordMap.get(w.id);
+        if (!existing || (w.updatedAt || w.createdAt || 0) >= (existing.updatedAt || existing.createdAt || 0)) {
+          wordMap.set(w.id, w);
+        }
+      });
+
+      const mergedMistakes = { ...cloudMistakes };
+      Object.entries(localMistakes || {}).forEach(([id, m]) => {
+        if (!m) return;
+        const existing = mergedMistakes[id];
+        if (!existing || (m.lastWrongAt || 0) >= (existing.lastWrongAt || 0)) {
+          mergedMistakes[id] = m;
+        }
+      });
+
+      const mergedCheckIns = Array.from(new Set([...cloudCheckIns, ...(localCheckIns || [])])).sort();
+
+      const mergedWords = Array.from(wordMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      return {
+        vocabList: mergedWords,
+        mistakesMap: mergedMistakes,
+        checkInDates: mergedCheckIns
+      };
+    }
+
+    async function pushCurrentStateToCloud(user) {
+      if (!user || user.isAnonymous || !db || isApplyingCloudSnapshot) return;
+      try {
+        setSyncStatus('syncing', '雲端同步中...');
+        const docRef = getUserStudyDocRef(user.uid);
+        await setDoc(docRef, {
+          vocabList,
+          mistakesMap,
+          checkInDates,
+          updatedAt: Date.now(),
+          userEmail: user.email || ''
+        }, { merge: true });
+        setSyncStatus('synced', '已同步雲端');
+      } catch (err) {
+        console.error('同步至 Firestore 失敗:', err);
+        setSyncStatus('error', '同步異常');
+      }
+    }
+
+    function scheduleCloudSync() {
+      if (!currentGoogleUser || currentGoogleUser.isAnonymous || isApplyingCloudSnapshot) return;
+      if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+      setSyncStatus('syncing', '準備同步...');
+      cloudSyncTimer = setTimeout(() => {
+        pushCurrentStateToCloud(currentGoogleUser);
+      }, 450);
+    }
+
+    function refreshAllViewsFromState() {
+      updateGlobalStats();
+      renderCheckInBanner();
+      renderVocabList();
+      renderMistakeList();
+    }
+
+    async function startCloudSyncForUser(user) {
+      if (unsubscribeCloudDoc) {
+        unsubscribeCloudDoc();
+        unsubscribeCloudDoc = null;
+      }
+
+      setSyncStatus('syncing', '讀取雲端...');
+      const docRef = getUserStudyDocRef(user.uid);
+
+      try {
+        const snap = await getDoc(docRef);
+        isApplyingCloudSnapshot = true;
+        if (snap.exists()) {
+          const cloudData = snap.data();
+          const merged = mergeStudyData(vocabList, mistakesMap, checkInDates, cloudData);
+          vocabList = merged.vocabList;
+          mistakesMap = merged.mistakesMap;
+          checkInDates = merged.checkInDates;
+          localStorage.setItem(STORAGE_KEY_VOCAB, JSON.stringify(vocabList));
+          localStorage.setItem(STORAGE_KEY_MISTAKES, JSON.stringify(mistakesMap));
+          localStorage.setItem(STORAGE_KEY_CHECKINS, JSON.stringify(checkInDates));
+          refreshAllViewsFromState();
+          await setDoc(docRef, {
+            vocabList,
+            mistakesMap,
+            checkInDates,
+            updatedAt: Date.now()
+          }, { merge: true });
+        } else {
+          await setDoc(docRef, {
+            vocabList,
+            mistakesMap,
+            checkInDates,
+            updatedAt: Date.now(),
+            userEmail: user.email || ''
+          });
+        }
+        isApplyingCloudSnapshot = false;
+        setSyncStatus('synced', '已同步雲端');
+
+        // 監聽其他裝置的即時變更
+        unsubscribeCloudDoc = onSnapshot(docRef, (liveSnap) => {
+          if (!liveSnap.exists() || liveSnap.metadata.hasPendingWrites) return;
+          const remote = liveSnap.data();
+          isApplyingCloudSnapshot = true;
+          if (Array.isArray(remote.vocabList)) {
+            vocabList = remote.vocabList;
+            localStorage.setItem(STORAGE_KEY_VOCAB, JSON.stringify(vocabList));
+          }
+          if (remote.mistakesMap && typeof remote.mistakesMap === 'object') {
+            mistakesMap = remote.mistakesMap;
+            localStorage.setItem(STORAGE_KEY_MISTAKES, JSON.stringify(mistakesMap));
+          }
+          if (Array.isArray(remote.checkInDates)) {
+            checkInDates = remote.checkInDates;
+            localStorage.setItem(STORAGE_KEY_CHECKINS, JSON.stringify(checkInDates));
+          }
+          refreshAllViewsFromState();
+          isApplyingCloudSnapshot = false;
+          setSyncStatus('synced', '已同步雲端');
+        }, (err) => {
+          console.error('雲端監聽錯誤:', err);
+          setSyncStatus('error', '監聽中斷');
+        });
+      } catch (err) {
+        isApplyingCloudSnapshot = false;
+        console.error('初始化雲端同步失敗:', err);
+        setSyncStatus('error', '同步失敗');
+      }
+    }
+
+    window.signInWithGoogle = async function() {
+      if (!auth || !googleProvider) {
+        showToast('尚未設定 Firebase 環境變數，目前以本機模式運作喔 🩵', 'info');
+        return;
+      }
+      try {
+        setSyncStatus('syncing', 'Google 登入中...');
+        await signInWithPopup(auth, googleProvider);
+        showToast('Google 登入成功！開始雲端同步 ☁️✨', 'success');
+      } catch (err) {
+        if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
+          try {
+            await signInWithRedirect(auth, googleProvider);
+            return;
+          } catch (redirErr) {
+            console.error('重新導向登入失敗:', redirErr);
+          }
+        }
+        if (err.code !== 'auth/popup-closed-by-user') {
+          console.error('Google 登入失敗:', err);
+          showToast('Google 登入未完成，請稍後再試', 'error');
+        }
+        updateAuthUI(currentGoogleUser);
+      }
+    };
+
+    window.signOutGoogle = async function() {
+      if (!auth) return;
+      try {
+        if (unsubscribeCloudDoc) {
+          unsubscribeCloudDoc();
+          unsubscribeCloudDoc = null;
+        }
+        await signOut(auth);
+        currentGoogleUser = null;
+        updateAuthUI(null);
+        showToast('已登出 Google 帳號，資料仍保留於本機', 'info');
+      } catch (err) {
+        console.error('登出失敗:', err);
+        showToast('登出時發生錯誤', 'error');
+      }
+    };
+
+    // 包裝原本的儲存函式，讓每次變更自動排程同步至雲端
+    const origSaveVocabData = window.saveVocabData;
+    window.saveVocabData = function() {
+      origSaveVocabData();
+      scheduleCloudSync();
+    };
+
+    const origSaveMistakesData = window.saveMistakesData;
+    window.saveMistakesData = function() {
+      origSaveMistakesData();
+      scheduleCloudSync();
+    };
+
+    const origSaveCheckInsData = window.saveCheckInsData;
+    window.saveCheckInsData = function() {
+      origSaveCheckInsData();
+      scheduleCloudSync();
+    };
+
+    async function initFirebaseAuthAndSync() {
+      if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+        setSyncStatus('local', '本機模式');
+        return;
+      }
+      try {
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+        googleProvider = new GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+          currentGoogleUser = user;
+          updateAuthUI(user);
+          if (user && !user.isAnonymous) {
+            await startCloudSyncForUser(user);
+          } else if (unsubscribeCloudDoc) {
+            unsubscribeCloudDoc();
+            unsubscribeCloudDoc = null;
+          }
+        });
+      } catch (err) {
+        console.error('Firebase 初始化失敗:', err);
+        setSyncStatus('local', '本機模式');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initFirebaseAuthAndSync();
+    });
+  </script>
+</body>
+</html>
